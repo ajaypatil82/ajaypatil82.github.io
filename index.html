@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Guide to C Concepts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: The application uses a fixed sidebar navigation and a main content area. This structure was chosen over a linear document to allow users to instantly access any topic without scrolling, facilitating quick reference and non-linear learning. Each topic's content is split into a two-column grid: theory on the left and a code example on the right. This side-by-side layout helps users connect concepts with their practical implementation simultaneously, enhancing comprehension. -->
+    <!-- Visualization & Content Choices: The source report contains conceptual explanations and code. Therefore, the application focuses on optimal presentation of text and code rather than data visualization. Report Info: C Concepts -> Goal: Inform/Demonstrate -> Presentation: A two-column layout for theory and an interactive code block -> Interaction: Tabbed navigation to switch topics and a 'Copy Code' button for usability -> Justification: This structure provides a clear, organized, and interactive learning experience superior to a static document. Library/Method: Vanilla JS for interactions, Tailwind CSS for styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            line-height: 1.6;
+        }
+        .nav-link.active {
+            background-color: #0891b2;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-white border-r border-slate-200">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold text-cyan-700">C Concepts Guide</h1>
+                <p class="text-sm text-slate-500 mt-1">An Interactive Overview</p>
+            </div>
+            <nav id="main-nav" class="flex flex-row md:flex-col p-4 md:p-2 space-x-2 md:space-x-0 md:space-y-2">
+                <a href="#" class="nav-link active text-left px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-cyan-600 hover:text-white" data-target="pointers">1. Pointers</a>
+                <a href="#" class="nav-link text-left px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-cyan-600 hover:text-white" data-target="structures">2. Structures</a>
+                <a href="#" class="nav-link text-left px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-cyan-600 hover:text-white" data-target="struct-pointers">3. Structs & Pointers</a>
+                <a href="#" class="nav-link text-left px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-cyan-600 hover:text-white" data-target="dynamic-memory">4. Dynamic Memory</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8 lg:p-12">
+            <div id="content-container">
+                <!-- Section 1: Pointers -->
+                <section id="pointers" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900">Pointers</h2>
+                    <p class="mb-8 text-slate-600">This section introduces the concept of pointers in C. A pointer is a variable that stores the memory address of another variable, enabling powerful features like pass-by-reference and dynamic memory management.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">Theoretical Explanation</h3>
+                            <p class="mb-4">A <strong>pointer</strong> is a special variable that stores the memory address of another variable. Instead of holding a value like an integer, it "points to" the location where a value is stored. This allows for indirect access and modification of data.</p>
+                            <ul class="list-disc list-inside space-y-2 text-slate-700">
+                                <li><strong>Address-of Operator (`&`):</strong> Returns the memory address of a variable.</li>
+                                <li><strong>Dereference Operator (`*`):</strong> Accesses or modifies the value at the memory address stored in a pointer.</li>
+                                <li><strong>Declaration:</strong> Declared with an asterisk (`*`) between the data type and the variable name (e.g., `int *p_number;`).</li>
+                            </ul>
+                        </div>
+                        <div class="relative">
+                            <pre class="code-block p-6 rounded-lg shadow-lg h-full overflow-x-auto"><code id="code-pointers">#include &lt;stdio.h&gt;
+
+int main() {
+    int number = 42;
+    int *p_number;
+
+    p_number = &number;
+
+    printf("Value of number: %d\n", number);
+    printf("Address of number: %p\n", (void *)&number);
+    printf("Value of pointer: %p\n", (void *)p_number);
+    printf("Value pointed to: %d\n", *p_number);
+
+    *p_number = 100;
+    printf("New value of number: %d\n", number);
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn absolute top-4 right-4 bg-slate-600 text-white px-3 py-1 rounded-md text-sm hover:bg-slate-500 transition-colors" data-code="code-pointers">Copy</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Structures -->
+                <section id="structures" class="content-section hidden">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900">Structures</h2>
+                     <p class="mb-8 text-slate-600">Structures (`struct`) are user-defined data types that group related variables of different types under a single name. They are used to model real-world entities in a clean, organized way.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">Theoretical Explanation</h3>
+                            <p class="mb-4">A <strong>structure</strong> (`struct`) is a way to create a composite data type that represents a real-world entity. For example, a `struct` can store information about a student, including their name, ID, and GPA.</p>
+                             <ul class="list-disc list-inside space-y-2 text-slate-700">
+                                <li><strong>Definition:</strong> Defined using the `struct` keyword, a name, and a list of member variables in braces.</li>
+                                <li><strong>Member Access Operator (`.`):</strong> The dot operator is used to access the individual members of a structure variable.</li>
+                            </ul>
+                        </div>
+                        <div class="relative">
+                            <pre class="code-block p-6 rounded-lg shadow-lg h-full overflow-x-auto"><code id="code-structures">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct Student {
+    char name[50];
+    int studentID;
+    float gpa;
+};
+
+int main() {
+    struct Student student1;
+
+    strcpy(student1.name, "Alice");
+    student1.studentID = 12345;
+    student1.gpa = 3.8;
+
+    printf("Name: %s\n", student1.name);
+    printf("ID: %d\n", student1.studentID);
+    printf("GPA: %.2f\n", student1.gpa);
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn absolute top-4 right-4 bg-slate-600 text-white px-3 py-1 rounded-md text-sm hover:bg-slate-500 transition-colors" data-code="code-structures">Copy</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Structures using Pointer -->
+                <section id="struct-pointers" class="content-section hidden">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900">Structures using Pointers</h2>
+                    <p class="mb-8 text-slate-600">Combining pointers and structures is a common and powerful technique in C. Using a pointer to a structure is more efficient for passing large structures to functions, as it avoids copying the entire data block.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">Theoretical Explanation</h3>
+                            <p class="mb-4">You can have pointers that point to structures. This is extremely useful for efficient data handling, especially with functions.</p>
+                             <ul class="list-disc list-inside space-y-2 text-slate-700">
+                                <li><strong>Declaration:</strong> A pointer to a structure is declared as `struct StructureName *pointerName;`.</li>
+                                <li><strong>Arrow Operator (`->`):</strong> When using a pointer to a structure, the arrow operator (`->`) is used to access its members. It's a shorthand for `(*pointerName).memberName`.</li>
+                            </ul>
+                        </div>
+                        <div class="relative">
+                            <pre class="code-block p-6 rounded-lg shadow-lg h-full overflow-x-auto"><code id="code-struct-pointers">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct Book {
+    char title[100];
+    char author[50];
+    int year;
+};
+
+int main() {
+    struct Book book1;
+    struct Book *p_book = &book1;
+
+    strcpy(p_book->title, "The C Language");
+    strcpy(p_book->author, "K & R");
+    p_book->year = 1978;
+
+    printf("Title: %s\n", p_book->title);
+    printf("Author: %s\n", p_book->author);
+    printf("Year: %d\n", p_book->year);
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn absolute top-4 right-4 bg-slate-600 text-white px-3 py-1 rounded-md text-sm hover:bg-slate-500 transition-colors" data-code="code-struct-pointers">Copy</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Dynamic Memory Allocation -->
+                <section id="dynamic-memory" class="content-section hidden">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900">Dynamic Memory Allocation</h2>
+                    <p class="mb-8 text-slate-600">Dynamic memory allocation allows a program to request memory from the operating system at runtime. This is essential when the required memory size is unknown until the program is running.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">Theoretical Explanation</h3>
+                            <p class="mb-4">This is the process of allocating memory at runtime. The key functions are located in the `&lt;stdlib.h&gt;` header.</p>
+                             <ul class="list-disc list-inside space-y-2 text-slate-700">
+                                <li><strong>`malloc(size)`:</strong> Allocates a block of memory of a specified `size` in bytes. It returns a `void` pointer to the allocated memory, or `NULL` on failure.</li>
+                                <li><strong>`free(ptr)`:</strong> Deallocates a previously allocated memory block. It is crucial to `free` any memory allocated with `malloc` to prevent memory leaks.</li>
+                            </ul>
+                        </div>
+                        <div class="relative">
+                            <pre class="code-block p-6 rounded-lg shadow-lg h-full overflow-x-auto"><code id="code-dynamic-memory">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Rectangle {
+    int length;
+    int width;
+};
+
+int main() {
+    struct Rectangle *p_rect;
+
+    p_rect = (struct Rectangle *)malloc(sizeof(struct Rectangle));
+
+    if (p_rect == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    p_rect->length = 10;
+    p_rect->width = 5;
+    printf("Area: %d\n", p_rect->length * p_rect->width);
+
+    free(p_rect);
+    p_rect = NULL;
+
+    return 0;
+}</code></pre>
+                            <button class="copy-btn absolute top-4 right-4 bg-slate-600 text-white px-3 py-1 rounded-md text-sm hover:bg-slate-500 transition-colors" data-code="code-dynamic-memory">Copy</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.getElementById('main-nav');
+            const navLinks = nav.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const copyButtons = document.querySelectorAll('.copy-btn');
+
+            nav.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetLink = e.target.closest('.nav-link');
+                if (!targetLink) return;
+
+                const targetId = targetLink.dataset.target;
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                targetLink.classList.add('active');
+
+                contentSections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            });
+
+            copyButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const codeElementId = button.dataset.code;
+                    const codeElement = document.getElementById(codeElementId);
+                    const codeText = codeElement.innerText;
+
+                    // A temporary textarea is used to preserve formatting
+                    const textArea = document.createElement('textarea');
+                    textArea.value = codeText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try {
+                        document.execCommand('copy');
+                        button.textContent = 'Copied!';
+                        setTimeout(() => {
+                            button.textContent = 'Copy';
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy text: ', err);
+                        button.textContent = 'Error';
+                         setTimeout(() => {
+                            button.textContent = 'Copy';
+                        }, 2000);
+                    }
+                    document.body.removeChild(textArea);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
